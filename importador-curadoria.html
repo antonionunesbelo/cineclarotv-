@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Importador online da planilha mensal de Curadoria do CineClaro Premium.">
+    <meta name="theme-color" content="#050505">
+    <title>Atualizar Curadoria | CineClaro Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="curadoria-data.js" defer></script>
+    <script src="guia-curadoria-data.js" defer></script>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+    <script src="curadoria-import-core.js" defer></script>
+    <script src="importador-curadoria.js" defer></script>
+    <script src="analytics.js" defer></script>
+</head>
+<body class="importador-page">
+    <a class="skip-link" href="#mainContent">Ir para o importador</a>
+
+    <header class="top-navbar">
+        <a href="index.html" class="nav-brand" aria-label="Cine Claro tv+ — início"><span class="site-brand-copy"><b>Cine</b><strong>Claro</strong><em>tv+</em></span></a>
+        <div class="nav-right">
+            <div class="nav-training">
+                <span class="training-badge" aria-hidden="true">t</span>
+                <span class="training-label">Treinamento comercial</span>
+            </div>
+            <img class="claro-logo-header" src="claro-logo-white.png" alt="Claro">
+        </div>
+    </header>
+
+    <main id="mainContent">
+        <div class="page-header-wrap import-page-actions">
+            <a href="curadoria.html" class="btn-back-home">← Voltar à Curadoria</a>
+            <span class="local-tool-badge"><i aria-hidden="true"></i> Área administrativa</span>
+        </div>
+
+        <section class="import-hero" aria-labelledby="pageTitle">
+            <span class="curadoria-kicker"><span aria-hidden="true">✦</span> Atualização mensal</span>
+            <h1 id="pageTitle">Transforme a planilha na nova edição da Curadoria</h1>
+            <p>Anexe o arquivo padrão, confira o que foi reconhecido e visualize a nova edição antes de publicá-la no site.</p>
+            <div class="import-privacy-note">
+                <span aria-hidden="true">✓</span>
+                <p><strong>Processamento protegido:</strong> a planilha é lida no seu navegador e somente os dados convertidos são enviados quando você confirma a publicação.</p>
+            </div>
+        </section>
+
+        <div class="import-workspace">
+            <section class="import-step" aria-labelledby="stepOneTitle">
+                <div class="import-step-heading">
+                    <span>01</span>
+                    <div>
+                        <h2 id="stepOneTitle">Selecione a planilha</h2>
+                        <p>Use o mesmo modelo mensal enviado pela área de Curadoria.</p>
+                    </div>
+                </div>
+
+                <div class="import-drop-zone" id="importDropZone">
+                    <input class="sr-only" id="curadoriaFile" type="file" accept=".xlsx,.xlsm,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel">
+                    <span class="import-file-icon" aria-hidden="true">XLSX</span>
+                    <strong>Arraste a planilha para esta área</strong>
+                    <span>ou escolha o arquivo no computador</span>
+                    <button class="btn-primary" id="chooseFileButton" type="button">Escolher planilha</button>
+                    <small>Formatos aceitos: .xlsx, .xlsm e .xls · até 30 MB</small>
+                </div>
+
+                <div class="selected-file" id="selectedFile" aria-live="polite"></div>
+                <div class="import-primary-actions">
+                    <button class="btn-primary" id="analyzeButton" type="button" disabled>Analisar planilha</button>
+                    <button class="btn-secondary" id="resetImportButton" type="button">Limpar seleção</button>
+                </div>
+                <div class="import-progress" id="importProgress" role="status" aria-live="polite" hidden></div>
+                <div class="import-final-status" id="importFinalStatus" role="status" aria-live="polite" hidden></div>
+            </section>
+
+            <section class="import-result" id="importResult" hidden aria-labelledby="stepTwoTitle">
+                <div class="import-step-heading">
+                    <span>02</span>
+                    <div>
+                        <h2 id="stepTwoTitle">Confira a conversão</h2>
+                        <p>Os avisos amarelos podem ser publicados; os erros vermelhos precisam ser corrigidos.</p>
+                    </div>
+                </div>
+
+                <div class="import-edition" id="importEdition"></div>
+                <div class="import-stats" id="importStats"></div>
+
+                <div class="import-review-grid">
+                    <section class="import-review-card">
+                        <h3>Abas reconhecidas</h3>
+                        <ul class="sheet-validation" id="sheetValidation"></ul>
+                    </section>
+                    <section class="import-review-card">
+                        <h3>Validação dos dados</h3>
+                        <ul class="validation-messages" id="validationMessages"></ul>
+                    </section>
+                </div>
+
+                <div class="import-preview-grid">
+                    <section class="import-review-card">
+                        <h3>Primeiros imperdíveis</h3>
+                        <ul class="import-content-preview" id="highlightsPreview"></ul>
+                    </section>
+                    <section class="import-review-card sports-preview-card">
+                        <h3>Primeiros eventos esportivos</h3>
+                        <ul class="import-content-preview" id="sportsPreview"></ul>
+                    </section>
+                </div>
+
+                <section class="import-publish-panel" aria-labelledby="stepThreeTitle">
+                    <div class="import-step-heading compact">
+                        <span>03</span>
+                        <div>
+                            <h2 id="stepThreeTitle">Visualize e publique</h2>
+                            <p>A edição atual só será substituída quando você confirmar a publicação.</p>
+                        </div>
+                    </div>
+                    <div class="import-publish-actions">
+                        <button class="btn-secondary" id="previewEditionButton" type="button">Prévia da Curadoria</button>
+                        <button class="btn-secondary" id="previewGuideButton" type="button">Prévia do guia completo</button>
+                        <button class="btn-primary" id="applyEditionButton" type="button">Publicar nova edição</button>
+                        <button class="btn-secondary" id="downloadDataButton" type="button">Baixar os arquivos prontos</button>
+                    </div>
+                    <div class="publish-progress" id="publishProgress" role="status" aria-live="polite" hidden>
+                        <div class="publish-progress-heading">
+                            <strong id="publishProgressLabel">Atualizando a Curadoria…</strong>
+                            <span id="publishProgressValue">0%</span>
+                        </div>
+                        <div class="publish-progress-track" aria-hidden="true">
+                            <span id="publishProgressBar"></span>
+                        </div>
+                    </div>
+                    <a class="btn-primary publish-home-button" id="publishHomeButton" href="index.html" hidden>Voltar para a home</a>
+                    <p class="import-apply-help" id="applyHelp"></p>
+                </section>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <span class="training-badge" aria-hidden="true">t</span>
+        <div class="footer-note">
+            <span>Importador administrativo para atualização online da Curadoria. A publicação sempre exige uma confirmação.</span>
+            <div class="data-credits"><span>Planos, pacotes e preços não são importados.</span></div>
+        </div>
+        <img class="claro-logo-footer" src="claro-logo-white.png" alt="Claro">
+        <a class="admin-access-button" href="admin.html" aria-label="Acessar área administrativa"></a>
+    </footer>
+</body>
+</html>

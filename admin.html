@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Área administrativa | CineClaro Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+    <script src="admin.js" defer></script>
+</head>
+<body>
+    <main class="admin-shell">
+        <section class="login-card" id="loginView">
+            <a class="back-link" href="index.html">← Voltar ao site</a>
+            <span class="eyebrow">CineClaro Premium</span>
+            <h1>Área administrativa</h1>
+            <p>Entre para consultar as métricas e atualizar a Curadoria.</p>
+            <form id="loginForm">
+                <label for="username">Login</label>
+                <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+                <label for="password">Senha</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" required>
+                <button type="submit">Entrar</button>
+                <p class="form-message" id="loginMessage" role="alert"></p>
+            </form>
+        </section>
+
+        <section class="dashboard" id="dashboardView" hidden>
+            <header class="dashboard-header">
+                <div><span class="eyebrow">Métricas privadas</span><h1>Acessos ao CineClaro</h1><p>Dados anônimos registrados a partir da ativação deste painel.</p></div>
+                <div class="header-actions"><a href="importador-curadoria.html">Atualizar Curadoria</a><a href="index.html">Ver site</a><button id="logoutButton" type="button">Sair</button></div>
+            </header>
+            <div class="period-row" role="group" aria-label="Período das métricas">
+                <button data-period="1" type="button">Hoje</button><button data-period="7" type="button">7 dias</button><button data-period="30" class="active" type="button">30 dias</button><button data-period="90" type="button">90 dias</button><button data-period="all" type="button">Todo período</button>
+            </div>
+            <p class="dashboard-message" id="dashboardMessage" role="status"></p>
+            <div class="metric-grid" id="summaryGrid"></div>
+            <div class="detail-grid">
+                <section class="panel"><h2>Páginas mais acessadas</h2><div id="pagesList"></div></section>
+                <section class="panel"><h2>Acessos por dispositivo</h2><div id="devicesList"></div></section>
+                <section class="panel panel-wide"><h2>Cidades e estados</h2><p class="panel-note">Localização aproximada fornecida pela rede de acesso. Nenhum endereço IP é armazenado.</p><div class="location-list" id="locationsList"></div></section>
+                <section class="panel panel-wide"><h2>Evolução diária</h2><div class="chart" id="dailyChart"></div></section>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Curadoria mensal de filmes, séries, eventos ao vivo e esportes para consulta rápida dos vendedores.">
+    <meta name="theme-color" content="#050505">
+    <title>Curadoria | CineClaro Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="config.js" defer></script>
+    <script src="catalog-core.js" defer></script>
+    <script src="curadoria-data.js" defer></script>
+    <script src="guia-curadoria-data.js" defer></script>
+    <script src="curadoria.js" defer></script>
+    <script src="analytics.js" defer></script>
+</head>
+<body class="curadoria-page curadoria-redesign curadoria-exact curadoria-stitch-v4">
+    <a class="skip-link" href="#mainContent">Ir para a curadoria</a>
+
+    <header class="top-navbar">
+        <a href="index.html" class="nav-brand" aria-label="Cine Claro tv+ — início">
+            <span class="curadoria-brand-mark" aria-hidden="true"></span>
+            <span class="curadoria-brand-copy"><b>Cine</b><strong>Claro</strong><em>tv+</em><small>Treinamento comercial</small></span>
+        </a>
+        <nav class="curadoria-main-nav" aria-label="Navegação editorial">
+            <a href="#imperdiveis">Top estreias</a>
+            <a href="#esportes">Arena esportes</a>
+            <a href="#ao-vivo">Ao vivo</a>
+            <a href="#descobertas">Cine cult</a>
+        </nav>
+        <div class="nav-right">
+            <span class="curadoria-edition-chip"><i aria-hidden="true"></i><span id="navEdition">Edição mensal</span></span>
+            <a class="curadoria-search-shortcut" href="#imperdiveis"><span aria-hidden="true">⌕</span><span>Buscar filme, time ou canal…</span></a>
+            <a class="curadoria-header-link" href="guia-curadoria.html">Guia <span aria-hidden="true">↗</span></a>
+            <a class="curadoria-home-link" href="index.html" aria-label="Ir para o catálogo principal"><span aria-hidden="true">●</span></a>
+        </div>
+    </header>
+
+    <main id="mainContent">
+        <div class="page-header-wrap curadoria-page-actions">
+            <a href="index.html" class="btn-back-home">← Voltar ao catálogo principal</a>
+            <a href="importador-curadoria.html" class="btn-import-curadoria">Atualizar Curadoria</a>
+        </div>
+
+        <div class="curadoria-preview-banner" id="curadoriaPreviewBanner" hidden>
+            <span><strong>Modo de prévia:</strong> esta edição ainda não substituiu a Curadoria atual.</span>
+            <a href="importador-curadoria.html">Voltar ao importador</a>
+        </div>
+
+        <section class="curadoria-hero" aria-labelledby="pageTitle">
+            <div class="curadoria-hero-copy">
+                <span class="curadoria-kicker"><span aria-hidden="true">✦</span> Curadoria comercial <b>· edição editorial vigente</b></span>
+                <h1 id="pageTitle">O que merece atenção em agosto</h1>
+                <p>Seleção editorial para orientar recomendações mais seguras, apresentar estreias relevantes e apoiar a conversa comercial com o cliente.</p>
+                <div class="curadoria-hero-meta">
+                    <span id="heroEdition">Agosto 2026</span>
+                    <span>Filmes, séries, ao vivo e esportes</span>
+                </div>
+            </div>
+            <nav class="curadoria-jump-nav" aria-label="Atalhos da curadoria">
+                <a href="#imperdiveis"><span>01</span> Imperdíveis</a>
+                <a href="#guia-completo"><span>02</span> Guia completo</a>
+                <a href="#esportes"><span>03</span> Esportes</a>
+                <a href="#ao-vivo"><span>04</span> Ao vivo</a>
+                <a href="#descobertas"><span>05</span> Descobertas</a>
+            </nav>
+        </section>
+
+        <div class="curadoria-content">
+            <section class="section-wrap curadoria-section" id="imperdiveis" aria-labelledby="imperdiveisTitle">
+                <div class="section-header-row curadoria-section-heading">
+                    <div>
+                        <span class="section-overline">Prioridade da Curadoria</span>
+                        <h2 class="section-header-title" id="imperdiveisTitle"><span class="title-red-bar" aria-hidden="true"></span>Imperdíveis de agosto</h2>
+                        <p>Os cinco conteúdos com maior prioridade editorial no mês.</p>
+                    </div>
+                    <span class="source-stamp" id="highlightCount">Seleção mensal · 5 títulos</span>
+                </div>
+                <div class="curadoria-featured-grid" id="featuredGrid"></div>
+                <details class="more-highlights">
+                    <summary>Ver os outros destaques do mês <span aria-hidden="true">↓</span></summary>
+                    <div class="cards-grid curadoria-cards-grid" id="moreHighlightsGrid"></div>
+                </details>
+            </section>
+
+            <section class="guide-access-section" id="guia-completo" aria-labelledby="guideAccessTitle">
+                <article class="guide-access-card light-burst-card">
+                    <span class="card-light-burst" aria-hidden="true"></span>
+                    <a href="guia-curadoria.html" data-guide-access>
+                        <span class="guide-access-icon" aria-hidden="true">⌕</span>
+                        <span class="guide-access-copy">
+                            <span class="section-overline">Nova área de consulta</span>
+                            <h2 id="guideAccessTitle">Guia completo da Curadoria</h2>
+                            <p>Pesquise todos os conteúdos da planilha e consulte canais, datas, sinopses, insights e a confirmação no calendário ROADMAP.</p>
+                        </span>
+                        <span class="guide-access-action">
+                            <strong id="guideAccessCount">104 conteúdos</strong>
+                            <b>Abrir guia completo →</b>
+                        </span>
+                    </a>
+                </article>
+            </section>
+
+            <section class="section-wrap sports-section" id="esportes" aria-labelledby="sportsTitle">
+                <div class="sports-header">
+                    <div class="sports-title-group">
+                        <span class="sports-icon" aria-hidden="true">◉</span>
+                        <div>
+                            <span class="section-overline">Agenda atualizada pela Curadoria</span>
+                            <h2 id="sportsTitle">Esportes em destaque</h2>
+                            <p>Jogos e eventos organizados por data, horário e onde assistir.</p>
+                        </div>
+                    </div>
+                    <div class="sports-trust-note">
+                        <span class="sports-trust-dot" aria-hidden="true"></span>
+                        <span>Informações do arquivo de Curadoria<br><small id="sportsEdition">Agosto 2026</small></span>
+                    </div>
+                </div>
+
+                <div class="sports-feature" id="sportsFeature"></div>
+
+                <div class="sports-toolbar">
+                    <div class="sports-filters" id="sportsFilters" aria-label="Filtrar agenda esportiva">
+                        <button type="button" data-sports-filter="week" class="active" aria-pressed="true">Semana em destaque</button>
+                        <button type="button" data-sports-filter="Futebol" aria-pressed="false">Futebol</button>
+                        <button type="button" data-sports-filter="Motores" aria-pressed="false">Motores</button>
+                        <button type="button" data-sports-filter="Lutas" aria-pressed="false">Lutas</button>
+                        <button type="button" data-sports-filter="Outros" aria-pressed="false">Outros esportes</button>
+                        <button type="button" data-sports-filter="all" aria-pressed="false">Agenda completa</button>
+                    </div>
+                    <span class="sports-result-count" id="sportsResultCount" aria-live="polite"></span>
+                </div>
+                <div class="sports-agenda" id="sportsAgenda"></div>
+                <p class="sports-disclaimer">Horários e confrontos identificados como “a confirmar” foram mantidos dessa forma para evitar informação não validada.</p>
+            </section>
+
+            <section class="section-wrap curadoria-section" id="ao-vivo" aria-labelledby="liveTitle">
+                <div class="section-header-row curadoria-section-heading">
+                    <div>
+                        <span class="section-overline">Para acompanhar na hora</span>
+                        <h2 class="section-header-title" id="liveTitle"><span class="title-red-bar" aria-hidden="true"></span>Ao vivo e eventos</h2>
+                        <p>Programas, premiações, festivais e transmissões esportivas reunidos em uma agenda única.</p>
+                    </div>
+                </div>
+                <div class="live-grid" id="liveGrid"></div>
+            </section>
+
+            <section class="section-wrap curadoria-section" id="descobertas" aria-labelledby="discoveriesTitle">
+                <div class="section-header-row curadoria-section-heading">
+                    <div>
+                        <span class="section-overline">Olhar da Curadoria</span>
+                        <h2 class="section-header-title" id="discoveriesTitle"><span class="title-red-bar" aria-hidden="true"></span>Descobertas para indicar</h2>
+                        <p>Títulos com contexto editorial, curiosidades, exclusividades ou relevância para a conversa.</p>
+                    </div>
+                    <span class="source-stamp" id="editorialCount">12 escolhas comentadas</span>
+                </div>
+                <div class="cards-grid curadoria-cards-grid" id="editorialGrid"></div>
+            </section>
+        </div>
+    </main>
+
+    <dialog class="details-dialog curated-details-dialog" id="detailsDialog" aria-labelledby="detailsTitle">
+        <div class="dialog-content"></div>
+    </dialog>
+
+    <footer class="site-footer">
+        <span class="training-badge" aria-hidden="true">t</span>
+        <div class="footer-note">
+            <span>Curadoria para apoio à consulta comercial. Datas, horários e disponibilidade podem sofrer alterações.</span>
+            <div class="data-credits" aria-label="Fontes dos dados">
+                <span id="footerEdition">Seleção editorial: área de Curadoria · Agosto 2026.</span>
+                <span>Imagens e informações complementares fornecidas pelo TMDB quando disponíveis.</span>
+            </div>
+        </div>
+        <img class="claro-logo-footer" src="claro-logo-white.png" alt="Claro">
+        <a class="admin-access-button" href="admin.html" aria-label="Acessar área administrativa"></a>
+    </footer>
+</body>
+</html>

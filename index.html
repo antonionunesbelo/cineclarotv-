@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Catálogo de filmes e séries para consulta rápida dos principais serviços de streaming no Brasil.">
+    <meta name="theme-color" content="#050505">
+    <title>CineClaro Premium | Catálogo de Filmes e Séries</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="config.js" defer></script>
+    <script src="catalog-core.js" defer></script>
+    <script src="curadoria-data.js" defer></script>
+    <script src="home.js" defer></script>
+    <script src="analytics.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#mainContent">Ir para o catálogo</a>
+
+    <header class="top-navbar">
+        <a href="index.html" class="nav-brand" aria-label="Cine Claro tv+ — início"><span class="site-brand-copy"><b>Cine</b><strong>Claro</strong><em>tv+</em></span></a>
+        <div class="nav-right">
+            <div class="nav-training">
+                <span class="training-badge" aria-hidden="true">t</span>
+                <span class="training-label">Treinamento comercial</span>
+            </div>
+            <img class="claro-logo-header" src="claro-logo-white.png" alt="Claro">
+        </div>
+    </header>
+
+    <main id="mainContent">
+        <section class="hero-header" aria-labelledby="pageTitle">
+            <span class="eyebrow">Consulta rápida para vendedores</span>
+            <h1 class="hero-title" id="pageTitle">Encontre filmes e séries nos principais streamings</h1>
+            <p class="hero-subtitle">Pesquise por título ou combine serviço, gênero e ano de lançamento. A disponibilidade é verificada para o Brasil.</p>
+        </section>
+
+        <section class="controls-container" aria-label="Busca e filtros do catálogo">
+            <div class="controls-panel">
+                <div class="filters-top-row">
+                    <a class="filter-button curadoria-button" href="curadoria.html">
+                        <span aria-hidden="true">✦</span>
+                        <span>Curadoria</span>
+                        <span class="development-badge" id="curadoriaEdition">Edição atual</span>
+                    </a>
+
+                    <div class="filter-dropdown">
+                        <button class="filter-button" id="yearButton" type="button" aria-expanded="false" aria-controls="yearMenu">
+                            <span>Ano de lançamento</span><span class="chevron" aria-hidden="true">▼</span>
+                        </button>
+                        <div class="filter-menu" id="yearMenu" role="menu" hidden></div>
+                    </div>
+
+                    <button class="filter-button" id="last30Button" type="button" aria-pressed="false">Últimos 30 dias</button>
+
+                    <div class="filter-dropdown">
+                        <button class="filter-button" id="genreButton" type="button" aria-expanded="false" aria-controls="genreMenu">
+                            <span>Gênero</span><span class="chevron" aria-hidden="true">▼</span>
+                        </button>
+                        <div class="filter-menu" id="genreMenu" role="menu" hidden></div>
+                    </div>
+
+                    <button class="btn-secondary" id="clearFiltersButton" type="button">Limpar filtros</button>
+
+                    <form class="search-form" id="searchForm" role="search">
+                        <label class="sr-only" for="searchInput">Buscar filme ou série</label>
+                        <input id="searchInput" name="search" type="search" placeholder="Buscar filme ou série…" autocomplete="off" enterkeyhint="search">
+                        <button class="search-submit" type="submit" aria-label="Buscar"><span aria-hidden="true">⌕</span></button>
+                    </form>
+                </div>
+
+                <div class="active-filters" id="activeFilters" aria-live="polite"></div>
+                <div class="streaming-grid" id="streamingGrid" aria-label="Filtrar por serviço de streaming"></div>
+            </div>
+        </section>
+
+        <div class="catalog-status" id="catalogStatus" role="status" aria-live="polite">Carregando catálogo…</div>
+
+        <div class="catalog-container">
+            <section class="section-wrap" id="searchSection" hidden>
+                <div class="section-header-row">
+                    <h2 class="section-header-title" id="searchTitle"><span class="title-red-bar" aria-hidden="true"></span>Resultados da busca</h2>
+                </div>
+                <div class="cards-grid" id="searchGrid"></div>
+                <div class="load-more-row"><button class="btn-load-more" id="searchMore" type="button" hidden>Carregar mais</button></div>
+            </section>
+
+            <section class="section-wrap" id="moviesSection">
+                <div class="section-header-row">
+                    <h2 class="section-header-title"><span class="title-red-bar" aria-hidden="true"></span>Filmes populares</h2>
+                </div>
+                <div class="cards-grid" id="moviesGrid"></div>
+                <div class="load-more-row"><button class="btn-load-more" id="moviesMore" type="button" hidden>Carregar mais</button></div>
+            </section>
+
+            <section class="section-wrap" id="seriesSection">
+                <div class="section-header-row">
+                    <h2 class="section-header-title"><span class="title-red-bar" aria-hidden="true"></span>Séries populares</h2>
+                </div>
+                <div class="cards-grid" id="seriesGrid"></div>
+                <div class="load-more-row"><button class="btn-load-more" id="seriesMore" type="button" hidden>Carregar mais</button></div>
+            </section>
+        </div>
+    </main>
+
+    <dialog class="details-dialog" id="detailsDialog" aria-labelledby="detailsTitle">
+        <div class="dialog-content"></div>
+    </dialog>
+
+    <footer class="site-footer">
+        <span class="training-badge" aria-hidden="true">t</span>
+        <div class="footer-note">
+            <span>Catálogo para apoio à consulta comercial. Disponibilidade sujeita a alterações.</span>
+            <div class="data-credits" aria-label="Créditos das fontes de dados">
+                <a href="https://www.themoviedb.org" target="_blank" rel="noopener" aria-label="Visitar The Movie Database">
+                    <img src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg" alt="TMDB" class="tmdb-logo" data-image-fallback>
+                </a>
+                <span>This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
+                <span>Dados de disponibilidade fornecidos por <a href="https://www.justwatch.com/br" target="_blank" rel="noopener">JustWatch</a>.</span>
+            </div>
+        </div>
+        <img class="claro-logo-footer" src="claro-logo-white.png" alt="Claro">
+        <a class="admin-access-button" href="admin.html" aria-label="Acessar área administrativa"></a>
+    </footer>
+</body>
+</html>

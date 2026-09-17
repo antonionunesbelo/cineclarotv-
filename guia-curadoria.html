@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Guia completo e pesquisável dos conteúdos da Curadoria, cruzados com o calendário mensal.">
+    <meta name="theme-color" content="#050505">
+    <title>Guia completo da Curadoria | CineClaro Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="config.js" defer></script>
+    <script src="catalog-core.js" defer></script>
+    <script src="guia-curadoria-data.js" defer></script>
+    <script src="guia-curadoria.js" defer></script>
+    <script src="analytics.js" defer></script>
+</head>
+<body class="curadoria-page guide-page guide-redesign guide-exact guide-stitch-v9">
+    <a class="skip-link" href="#mainContent">Ir para o guia</a>
+
+    <header class="top-navbar guide-topbar">
+        <a href="index.html" class="nav-brand guide-nav-brand" aria-label="Cine Claro tv+ — início">
+            <span class="guide-brand-mark" aria-hidden="true">✦</span>
+            <span class="guide-brand-copy"><b>CINE</b><strong>CLARO</strong><em>tv+</em><small>SEU PRÓXIMO PLAY ESTÁ AQUI!</small></span>
+        </a>
+        <span class="guide-edition-chip"><i aria-hidden="true"></i><span id="guideNavEdition">Edição em vigor</span></span>
+        <nav class="guide-main-nav" aria-label="Navegação principal">
+            <a href="index.html">Catálogo completo</a>
+            <a href="curadoria.html" aria-current="page">Curadoria editorial</a>
+        </nav>
+        <div class="nav-right">
+            <a class="guide-search-shortcut" href="#guideSearch" aria-label="Ir para a busca do guia"><span aria-hidden="true">⌕</span><span>Buscar títulos, canais e eventos</span></a>
+            <a class="guide-user-button" href="index.html" aria-label="Ir para o catálogo principal"><span aria-hidden="true">●</span></a>
+        </div>
+    </header>
+
+    <main id="mainContent">
+        <div class="page-header-wrap curadoria-page-actions">
+            <a href="curadoria.html" class="btn-back-home">← Voltar à Curadoria editorial</a>
+            <span class="guide-source-online"><i aria-hidden="true"></i> Cruzamento ROADMAP ativo</span>
+            <a href="importador-curadoria.html" class="btn-import-curadoria">Atualizar edição</a>
+        </div>
+
+        <div class="curadoria-preview-banner" id="guidePreviewBanner" hidden>
+            <span><strong>Modo de prévia:</strong> este guia ainda não substituiu a edição atual.</span>
+            <a href="importador-curadoria.html">Voltar ao importador</a>
+        </div>
+
+        <section class="guide-hero" aria-labelledby="pageTitle">
+            <div>
+                <span class="curadoria-kicker"><span aria-hidden="true">✦</span> Base editorial completa · <b id="guideEditionInline">edição vigente</b></span>
+                <h1 id="pageTitle">Guia completo da Curadoria</h1>
+                <p>Consulte títulos, canais, datas e informações editoriais reunidas em um só lugar. O calendário ROADMAP confirma os conteúdos encontrados sem substituir a informação original da Curadoria.</p>
+            </div>
+            <div class="guide-edition-seal">
+                <span id="guideEdition">Agosto 2026</span>
+                <strong id="guideTotalSeal">104</strong>
+                <small>conteúdos catalogados</small>
+            </div>
+        </section>
+
+        <div class="guide-content">
+            <section class="guide-summary" aria-label="Resumo do cruzamento">
+                <article>
+                    <span>Base completa</span>
+                    <strong id="summaryTotal">0</strong>
+                    <small>registros da aba Curadoria</small>
+                </article>
+                <article class="confirmed">
+                    <span>No calendário</span>
+                    <strong id="summaryConfirmed">0</strong>
+                    <small>também localizados no ROADMAP</small>
+                </article>
+                <article>
+                    <span>Editorial completo</span>
+                    <strong id="summaryComplete">0</strong>
+                    <small>com contexto para consulta</small>
+                </article>
+                <article class="review">
+                    <span>Revisar</span>
+                    <strong id="summaryReview">0</strong>
+                    <small>registro agrupado ou ambíguo</small>
+                </article>
+            </section>
+
+            <section class="guide-browser" aria-labelledby="browserTitle">
+                <div class="guide-browser-heading">
+                    <div>
+                        <span class="section-overline">Pesquisa na edição</span>
+                        <h2 id="browserTitle">Encontre o conteúdo certo</h2>
+                    </div>
+                    <span class="source-stamp">Dados da edição vigente</span>
+                </div>
+
+                <div class="guide-week-filter" aria-label="Filtrar conteúdos por semana">
+                    <div class="guide-week-filter-copy">
+                        <span>Semana da edição</span>
+                        <small>O guia começa pela Semana 01 para deixar a consulta mais leve.</small>
+                    </div>
+                    <div class="guide-week-buttons" id="guideWeekButtons"></div>
+                </div>
+
+                <div class="guide-toolbar">
+                    <label class="guide-search">
+                        <span>Buscar por título, canal, gênero ou palavra-chave</span>
+                        <span class="guide-search-field">
+                            <span aria-hidden="true">⌕</span>
+                            <input id="guideSearch" type="search" autocomplete="off" placeholder="Ex.: Kafka, Looke, documentário…">
+                        </span>
+                    </label>
+                    <label>
+                        <span>Serviço ou canal</span>
+                        <select id="guidePlatformFilter"><option value="all">Todos</option></select>
+                    </label>
+                    <label>
+                        <span>Gênero</span>
+                        <select id="guideGenreFilter"><option value="all">Todos</option></select>
+                    </label>
+                    <label>
+                        <span>Cruzamento</span>
+                        <select id="guideStatusFilter">
+                            <option value="all">Todos</option>
+                            <option value="confirmed">Confirmados no calendário</option>
+                            <option value="curadoria-only">Somente na Curadoria</option>
+                            <option value="review">Revisar</option>
+                        </select>
+                    </label>
+                    <button type="button" class="guide-clear-button" id="guideClearFilters">Limpar filtros</button>
+                </div>
+
+                <div class="guide-status-legend" aria-label="Significado dos selos">
+                    <span><i class="confirmed" aria-hidden="true"></i> Confirmado também no calendário</span>
+                    <span><i class="curadoria-only" aria-hidden="true"></i> Informação exclusiva da aba Curadoria</span>
+                    <span><i class="review" aria-hidden="true"></i> Requer conferência humana</span>
+                </div>
+
+                <div class="guide-grid-heading">
+                    <h3><span aria-hidden="true">▣</span> Grade editorial de conteúdos</h3>
+                    <span id="guideResultCount" aria-live="polite"></span>
+                </div>
+                <div class="guide-grid" id="guideGrid"></div>
+                <div class="guide-load-more-wrap" id="guideLoadMoreWrap" hidden>
+                    <span id="guideShowingCount"></span>
+                    <button type="button" id="guideLoadMore">Carregar mais conteúdos <span aria-hidden="true">↓</span></button>
+                </div>
+                <div class="guide-empty" id="guideEmpty" hidden>
+                    <strong>Nenhum conteúdo encontrado</strong>
+                    <p>Tente remover um filtro ou pesquisar por outro termo.</p>
+                    <button type="button" id="guideEmptyClear">Limpar filtros e voltar à Semana 01</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <dialog class="details-dialog guide-details-dialog" id="guideDetailsDialog" aria-labelledby="guideDetailsTitle">
+        <div class="dialog-content"></div>
+    </dialog>
+
+    <footer class="site-footer">
+        <span class="training-badge" aria-hidden="true">t</span>
+        <div class="footer-note">
+            <span>Guia para apoio à consulta. Datas, horários e disponibilidade podem sofrer alterações.</span>
+            <div class="data-credits" aria-label="Fontes dos dados">
+                <span id="guideFooterEdition">Cruzamento: Curadoria + ROADMAP · Agosto 2026.</span>
+                <span>Campos não fornecidos na planilha são identificados como pendentes, sem preenchimento presumido.</span>
+            </div>
+        </div>
+        <img class="claro-logo-footer" src="claro-logo-white.png" alt="Claro">
+        <a class="admin-access-button" href="admin.html" aria-label="Acessar área administrativa"></a>
+    </footer>
+</body>
+</html>
